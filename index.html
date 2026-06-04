@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI디어 (AIdea) · 비바코드 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-50: #EEEDFE;
+      --purple-200: #AFA9EC;
+      --purple-400: #7F77DD;
+      --purple-600: #534AB7;
+      --purple-800: #3C3489;
+      --teal-50: #E1F5EE;
+      --teal-400: #1D9E75;
+      --teal-500: #5DCAA5;
+      --coral-50: #FAECE7;
+      --coral-400: #D85A30;
+      --gray-50: #F8F7F4;
+      --gray-100: #F1EFE8;
+      --gray-200: #D3D1C7;
+      --gray-500: #888780;
+      --gray-700: #444441;
+      --text: #1a1a18;
+      --text-muted: #6b6b68;
+      --bg: #ffffff;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+      overflow-x: hidden;
+      font-size: 17px;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px) scale(0.97);
+      transition: opacity 0.55s cubic-bezier(0.34,1.56,0.64,1), transform 0.55s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .card-group .card-item {
+      opacity: 0;
+      transform: translateY(44px) scale(0.93);
+      transition: opacity 0.5s cubic-bezier(0.34,1.56,0.64,1), transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .card-group.visible .card-item:nth-child(1) { opacity:1; transform:translateY(0) scale(1); transition-delay:0.05s; }
+    .card-group.visible .card-item:nth-child(2) { opacity:1; transform:translateY(0) scale(1); transition-delay:0.17s; }
+    .card-group.visible .card-item:nth-child(3) { opacity:1; transform:translateY(0) scale(1); transition-delay:0.29s; }
+    .card-group.visible .card-item:nth-child(4) { opacity:1; transform:translateY(0) scale(1); transition-delay:0.41s; }
+    .card-group.visible .card-item:nth-child(5) { opacity:1; transform:translateY(0) scale(1); transition-delay:0.53s; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 1.5rem; }
+
+
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--gray-50);
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(127,119,221,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(29,158,117,0.1) 0%, transparent 70%);
+    }
+    /* floating orbs */
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 { width: 300px; height: 300px; background: rgba(127,119,221,0.15); top: -60px; right: -60px; animation-delay: 0s; }
+    .orb-2 { width: 200px; height: 200px; background: rgba(29,158,117,0.12); bottom: 40px; left: -40px; animation-delay: 3s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--purple-50); color: var(--purple-600);
+      padding: 6px 18px; border-radius: 20px;
+      border: 1px solid rgba(83,74,183,0.2);
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s cubic-bezier(0.22,1,0.36,1) 0.1s both;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(52px, 10vw, 88px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.2s both;
+    }
+    .hero h1 .accent { color: var(--purple-400); }
+    .hero-en {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 1.2rem;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.3s both;
+    }
+    .hero-desc {
+      font-size: 19px; color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.35s both;
+    }
+    .hero-type-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal-50); color: var(--teal-400);
+      font-size: 13px; font-weight: 500;
+      padding: 6px 18px; border-radius: 20px;
+      border: 1px solid rgba(29,158,117,0.25);
+      animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) 0.45s both;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--teal-400);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.7); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em;
+      animation: fadeUp 1s ease 1.2s both;
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 1.5px solid var(--gray-500);
+      border-bottom: 1.5px solid var(--gray-500);
+      transform: rotate(45deg);
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+    @keyframes bounce { 0%,100% { transform: rotate(45deg) translateY(0); } 50% { transform: rotate(45deg) translateY(5px); } }
+
+    /* ── SECTION ── */
+    section { padding: 5rem 0; }
+    section:nth-child(even) { background: var(--gray-50); }
+
+    .section-eyebrow {
+      font-size: 13px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--purple-400);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-size: clamp(26px, 4vw, 36px); font-weight: 700;
+      color: var(--text); margin-bottom: 2.5rem;
+      letter-spacing: -0.02em; line-height: 1.25;
+    }
+
+    /* ── SLOGAN ── */
+    .slogan-wrap {
+      background: var(--purple-50);
+      border-left: 4px solid var(--purple-400);
+      border-radius: 0 16px 16px 0;
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .slogan-text {
+      font-size: 17px; color: var(--purple-800); font-weight: 400; line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .chain {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .chain-item {
+      background: white; border: 1px solid rgba(127,119,221,0.4);
+      color: var(--purple-600); font-size: 15px; font-weight: 500;
+      padding: 5px 16px; border-radius: 8px;
+    }
+    .chain-arrow { color: var(--purple-400); font-size: 18px; font-weight: 300; }
+
+    /* ── STATS ── */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .stat-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem 1rem;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(83,74,183,0.1); }
+    .stat-num {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 40px; font-weight: 700;
+      color: var(--purple-600); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-num sup { font-size: 18px; }
+    .stat-label { font-size: 15px; color: var(--text-muted); }
+
+    /* ── MEMBERS ── */
+    .members-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;
+    }
+    .member-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.5rem 1rem;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(83,74,183,0.12);
+      border-color: var(--purple-200);
+    }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+    }
+    .avatar.leader { background: var(--purple-50); color: var(--purple-600); }
+    .avatar.keeper { background: var(--teal-50); color: var(--teal-400); }
+    .avatar.member { background: var(--gray-100); color: var(--gray-700); }
+    .role-pill {
+      font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 10px;
+    }
+    .role-pill.leader { background: var(--purple-50); color: var(--purple-600); }
+    .role-pill.keeper { background: var(--teal-50); color: var(--teal-400); }
+    .role-pill.member { background: var(--gray-100); color: var(--gray-700); }
+    .member-name { font-size: 17px; font-weight: 700; }
+    .member-cell { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── GOALS ── */
+    .goals-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+    }
+    .goal-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .goal-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+    .goal-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; margin-bottom: 1rem;
+    }
+    .goal-icon.purple { background: var(--purple-50); }
+    .goal-icon.teal   { background: var(--teal-50); }
+    .goal-icon.coral  { background: var(--coral-50); }
+    .goal-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .goal-desc  { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── TIMELINE ── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--purple-400), var(--teal-500));
+      border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 2rem; }
+    .tl-item::before {
+      content: ''; position: absolute; left: -22px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 2.5px solid var(--purple-400);
+      background: white;
+      transition: background 0.3s;
+    }
+    .tl-item.done::before { background: var(--purple-400); }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-header {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 4px;
+    }
+    .tl-month {
+      font-size: 16px; font-weight: 700; color: var(--purple-600);
+    }
+    .tl-tag {
+      font-size: 12px; font-weight: 500;
+      background: var(--purple-50); color: var(--purple-600);
+      padding: 3px 10px; border-radius: 6px;
+    }
+    .tl-tag.done-tag { background: var(--teal-50); color: var(--teal-400); }
+    .tl-desc { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--purple-600);
+      color: white;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .footer-inner { max-width: 780px; margin: 0 auto; }
+    .footer-title {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 32px; font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 0.5rem;
+    }
+    .footer-sub { font-size: 16px; opacity: 0.7; margin-bottom: 2rem; }
+    .footer-chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 10px 22px; border-radius: 20px;
+      font-size: 15px; color: white;
+    }
+    .footer-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-500); }
+    .footer-copy { font-size: 12px; opacity: 0.4; margin-top: 2.5rem; }
+
+    /* ── CREDITS ── */
+    .credits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+      text-align: left;
+    }
+    .credit-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .credit-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .credit-avatar {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .credit-name { font-size: 17px; font-weight: 700; margin-bottom: 2px; }
+    .credit-role { font-size: 12px; color: var(--text-muted); margin-bottom: 0.75rem; font-weight: 500; }
+    .credit-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); margin: 0; }
+
+    /* ── 잠깐! 팝 애니메이션 ── */
+    .jjamkkan {
+      display: inline-block;
+      font-size: clamp(40px, 8vw, 72px);
+      font-weight: 700;
+      color: var(--teal-500);
+      letter-spacing: -0.02em;
+      opacity: 0;
+      transform: scale(0.3) rotate(-8deg);
+      transition: none;
+    }
+    .jjamkkan.popped {
+      animation: jjamkkan-pop 0.6s cubic-bezier(0.34,1.8,0.64,1) forwards;
+    }
+    @keyframes jjamkkan-pop {
+      0%   { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+      60%  { opacity: 1; transform: scale(1.15) rotate(4deg); }
+      80%  { transform: scale(0.95) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    /* ── REFERENCE ── */
+    .ref-img-placeholder {
+      border: 2px dashed var(--gray-200);
+      border-radius: 16px;
+      height: 180px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      background: var(--gray-50);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .ref-img-placeholder:hover { border-color: var(--purple-400); background: var(--purple-50); }
+    .ref-img-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gray-100); color: var(--gray-500);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 300; line-height: 1;
+    }
+    .ref-img-label { font-size: 14px; color: var(--text-muted); }
+
+    .ref-case-card {
+      background: white; border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.25rem 1.25rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .ref-case-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(83,74,183,0.08); border-color: var(--purple-200); }
+    .ref-case-tag {
+      display: inline-block;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+      background: var(--purple-50); color: var(--purple-600);
+      padding: 4px 12px; border-radius: 8px; margin-bottom: 0.75rem;
+    }
+    .ref-case-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .ref-case-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+    .ref-link {
+      display: inline-block; margin-top: 0.75rem;
+      font-size: 13px; font-weight: 500; color: var(--purple-600);
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .ref-link:hover { opacity: 0.7; }
+
+    .ref-img-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 8px;
+      margin-top: 1rem;
+    }
+    .ref-img-grid img {
+      width: 100%; aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ref-img-grid img:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+    .ref-case-wide {
+      display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .ref-img-row {
+      display: flex; gap: 10px; flex-shrink: 0;
+    }
+    .ref-img-row img {
+      width: 110px; height: 110px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ref-img-row img:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    @media (max-width: 600px) {
+      .ref-case-wide { flex-direction: column; }
+      .ref-img-row img { width: 80px; height: 80px; }
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.85);
+      align-items: center; justify-content: center;
+      cursor: zoom-out;
+      animation: lbFadeIn 0.2s ease;
+    }
+    .lightbox.active { display: flex; }
+    @keyframes lbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .lightbox img {
+      max-width: 90vw; max-height: 88vh;
+      border-radius: 16px;
+      object-fit: contain;
+      animation: lbZoomIn 0.25s cubic-bezier(0.34,1.4,0.64,1);
+      cursor: default;
+    }
+    @keyframes lbZoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .lightbox-close {
+      position: fixed; top: 1.25rem; right: 1.5rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      color: white; font-size: 20px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; border: none;
+      transition: background 0.15s;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+    .ref-img-row img, .ref-img-grid img { cursor: zoom-in; }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .stat-num { font-size: 28px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">비바코드 2026 · 미션부스터</div>
+      <h1>AI<span class="accent">디어</span></h1>
+      <p class="hero-en">AIdea</p>
+      <p class="hero-desc">아이디어를 AI로 현실로 만드는 팀</p>
+
+    </div>
+    <div class="scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+
+  <!-- TEASER -->
+  <section id="teaser" style="background: #0e0d12; padding: 5rem 0;">
+    <div class="container" style="text-align: center;">
+      <div class="reveal" style="margin-bottom: 1rem;">
+        <span class="jjamkkan">잠깐!</span>
+      </div>
+      <h2 class="reveal" style="font-size: clamp(22px,4vw,32px); font-weight: 700; color: #ffffff; letter-spacing: -0.02em; margin-bottom: 0.5rem; line-height: 1.3;">
+        그 전에 티저 영상<br>보고 갈까요?
+      </h2>
+      <p class="reveal" style="font-size: 15px; color: rgba(255,255,255,0.45); margin-bottom: 2rem;">AI디어 팀을 소개합니다</p>
+      <div class="reveal" style="border-radius: 20px; overflow: hidden; max-width: 640px; margin: 0 auto; box-shadow: 0 24px 60px rgba(0,0,0,0.5);">
+        <video
+          src="AI디어_티저영상.mp4"
+          controls
+          playsinline
+          style="width: 100%; display: block; background: #000;"
+        ></video>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-eyebrow reveal">팀 소개</div>
+      <h2 class="section-title reveal">마케팅 업무를<br>실행에서 전략으로</h2>
+
+      <div class="slogan-wrap reveal">
+        <p class="slogan-text">
+          마케팅 업무 전반(기획–제작–분석)에 AI를 적용하여 업무 효율을 높이고,<br>
+          단순 도구 활용을 넘어 실무에 바로 쓸 수 있는 활용 방식과 프로세스를 만들어갑니다.
+        </p>
+        <div class="chain">
+          <span class="chain-item">아이디어</span>
+          <span class="chain-arrow">→</span>
+          <span class="chain-item">실행</span>
+          <span class="chain-arrow">→</span>
+          <span class="chain-item">효율</span>
+          <span class="chain-arrow">→</span>
+          <span class="chain-item">전략</span>
+        </div>
+      </div>
+
+      <div class="stats-grid card-group" style="margin-top: 2.5rem;">
+        <div class="stat-card card-item">
+          <div class="stat-num">4</div>
+          <div class="stat-label">팀 구성원</div>
+        </div>
+        <div class="stat-card card-item">
+          <div class="stat-num">8</div>
+          <div class="stat-label">총 회차</div>
+        </div>
+        <div class="stat-card card-item">
+          <div class="stat-num">8<sup>개월</sup></div>
+          <div class="stat-label">4월 → 11월</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MEMBERS -->
+  <section id="members">
+    <div class="container">
+      <div class="section-eyebrow reveal">팀 구성원</div>
+      <h2 class="section-title reveal">함께하는 사람들</h2>
+      <div class="members-grid card-group">
+        <div class="member-card card-item">
+          <div class="avatar leader">임미정</div>
+          <div class="role-pill leader">코드 리더</div>
+          <div class="member-name">임미정</div>
+          <div class="member-cell">플랫폼마케팅 Cell</div>
+        </div>
+        <div class="member-card card-item">
+          <div class="avatar keeper">송경찬</div>
+          <div class="role-pill keeper">코드 키퍼</div>
+          <div class="member-name">송경찬</div>
+          <div class="member-cell">교재마케팅 Cell</div>
+        </div>
+        <div class="member-card card-item">
+          <div class="avatar member">김동남</div>
+          <div class="role-pill member">구성원</div>
+          <div class="member-name">김동남</div>
+          <div class="member-cell">콘텐츠마케팅 Core</div>
+        </div>
+        <div class="member-card card-item">
+          <div class="avatar member">조원진</div>
+          <div class="role-pill member">구성원</div>
+          <div class="member-name">조원진</div>
+          <div class="member-cell">비바샘마케팅 Cell</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GOALS -->
+  <section id="goals">
+    <div class="container">
+      <div class="section-eyebrow reveal">핵심 목표</div>
+      <h2 class="section-title reveal">AI로 바꾸는<br>마케팅 3가지</h2>
+      <div class="goals-grid card-group">
+        <div class="goal-card card-item">
+          <div class="goal-icon purple">✦</div>
+          <div class="goal-title">콘텐츠 기획·제작 자동화</div>
+          <div class="goal-desc">AI를 활용해 기획부터 제작까지의 반복 흐름을 자동화합니다.</div>
+        </div>
+        <div class="goal-card card-item">
+          <div class="goal-icon teal">◈</div>
+          <div class="goal-title">데이터 기반 성과 분석</div>
+          <div class="goal-desc">분석 프로세스를 효율화하여 의사결정 속도를 높입니다.</div>
+        </div>
+        <div class="goal-card card-item">
+          <div class="goal-icon coral">◇</div>
+          <div class="goal-title">반복 업무 최소화</div>
+          <div class="goal-desc">실행 중심에서 전략 중심 마케팅 업무로 전환합니다.</div>
+        </div>
+      </div>
+
+      <!-- REFERENCE SECTION -->
+      <div style="margin-top: 3.5rem;">
+        <div class="section-eyebrow reveal">활용 계획</div>
+        <h3 class="reveal" style="font-size: clamp(20px,3vw,28px); font-weight:700; letter-spacing:-0.02em; margin-bottom:0.5rem; color:var(--text);">우린 이런 AI를<br>활용해보려고 합니다</h3>
+        <p class="reveal" style="font-size:15px; color:var(--text-muted); margin-bottom:2rem;">마케팅 기획·제작·분석 전 과정에 적용할 5가지 레퍼런스</p>
+
+        <div class="card-group" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-bottom: 16px;">
+
+          <div class="ref-case-card card-item">
+            <div class="ref-case-tag">사례 01</div>
+            <div class="ref-case-title">피그마 버즈</div>
+            <div class="ref-case-desc">스프레드시트 데이터를 연결해 수천 개의 이미지 에셋을 동시에 대량 생성. 비슷한 형식의 카드뉴스 제작 시 반복 업무를 대폭 단축할 수 있습니다.</div>
+            <a href="https://www.youtube.com/watch?v=YPCvRRC4-fI" target="_blank" class="ref-link">레퍼런스 보기 →</a>
+          </div>
+
+          <div class="ref-case-card card-item">
+            <div class="ref-case-tag">사례 02</div>
+            <div class="ref-case-title">태블로 & 피처링</div>
+            <div class="ref-case-desc">판매량 데이터를 시각화하여 채널별 효율 최적화 기반 구축. 데이터 기반 성과 분석을 대시보드 형태로 구현할 수 있습니다.</div>
+            <a href="https://www.tableau.com/products/artificial-intelligence" target="_blank" class="ref-link">레퍼런스 보기 →</a>
+          </div>
+
+          <div class="ref-case-card card-item">
+            <div class="ref-case-tag">사례 03</div>
+            <div class="ref-case-title">ChatGPT · Claude · Gemini 외</div>
+            <div class="ref-case-desc">프롬프트 입력 및 데이터 축적을 기반으로 트렌드 분석, 콘텐츠 기획, 카피라이팅, 성과 분석까지 마케팅 전 과정에 활용 가능합니다.</div>
+          </div>
+
+        </div>
+
+        <!-- 사례 04, 05 — 가로 직사각형 카드 -->
+        <div class="card-group" style="display:flex; flex-direction:column; gap:16px;">
+
+          <div class="ref-case-card ref-case-wide card-item">
+            <div style="flex: 1; min-width: 0;">
+              <div class="ref-case-tag">사례 04</div>
+              <div class="ref-case-title">나노바나나</div>
+              <div class="ref-case-desc">캐릭터 일관성을 유지하며 콘텐츠를 생성할 수 있어, 작업 기한이 촉박한 시즌형 콘텐츠 제작에 유리합니다.</div>
+            </div>
+            <div class="ref-img-row">
+              <img src="ref_04_vivasam.png" alt="비바샘 캐릭터 사례" />
+              <img src="ref_04_event.png" alt="비바샘 이벤트 사례" />
+              <img src="ref_04_wooricard.png" alt="우리카드 사례" />
+            </div>
+          </div>
+
+          <div class="ref-case-card ref-case-wide card-item">
+            <div style="flex: 1; min-width: 0;">
+              <div class="ref-case-tag">사례 05</div>
+              <div class="ref-case-title">Sora · Runway · Pika · VEO 3</div>
+              <div class="ref-case-desc">기획, 이미지/영상 생성, 편집 단계를 거쳐 숏폼 및 롱폼 영상 제작까지 AI로 커버. 영상 콘텐츠 제작 효율을 높입니다.</div>
+            </div>
+            <div class="ref-img-row">
+              <img src="ref_05_ajou.png" alt="아주약품 AI 광고" />
+              <img src="ref_05_gs25.png" alt="GS25 AI 광고" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SCHEDULE -->
+  <section id="schedule">
+    <div class="container">
+      <div class="section-eyebrow reveal">활동 일정</div>
+      <h2 class="section-title reveal">총 8회, 4월부터 11월까지</h2>
+      <div class="timeline card-group">
+        <div class="tl-item done card-item">
+          <div class="tl-header">
+            <span class="tl-month">4월 · 킥오프</span>
+            <span class="tl-tag done-tag">진행 중</span>
+          </div>
+          <p class="tl-desc">팀 결성 및 활동 방향 설정, AI 도구 현황 파악</p>
+        </div>
+        <div class="tl-item card-item">
+          <div class="tl-header">
+            <span class="tl-month">5–6월 · 기획 자동화 실험</span>
+          </div>
+          <p class="tl-desc">콘텐츠 기획 프로세스에 AI 적용 실습 및 가이드 초안 도출</p>
+        </div>
+        <div class="tl-item card-item">
+          <div class="tl-header">
+            <span class="tl-month">7–8월 · 제작 효율화</span>
+          </div>
+          <p class="tl-desc">AI 기반 소재 제작 및 템플릿 검증, 업무 적용 사례 공유</p>
+        </div>
+        <div class="tl-item card-item">
+          <div class="tl-header">
+            <span class="tl-month">9–10월 · 분석 프로세스 개선</span>
+          </div>
+          <p class="tl-desc">성과 데이터 분석 자동화 실험 및 인사이트 도출 구조화</p>
+        </div>
+        <div class="tl-item card-item">
+          <div class="tl-header">
+            <span class="tl-month">11월 · 성과 공유 & 마무리</span>
+          </div>
+          <p class="tl-desc">8회차 활동 결과 발표 및 실무 적용 가이드 최종 정리</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section style="background: var(--gray-50); padding: 4rem 0;">
+    <div class="container" style="text-align: center;">
+      <div class="section-eyebrow reveal">Special Thanks</div>
+      <h2 class="section-title reveal" style="margin-bottom: 0.5rem;">도움주신 분들</h2>
+      <p class="reveal" style="font-size: 15px; color: var(--text-muted); margin-bottom: 2.5rem;">이 페이지 제작에 함께해준 AI 동료들 🤝</p>
+      <div class="credits-grid card-group">
+
+        <div class="credit-card card-item">
+          <div class="credit-avatar" style="background: #D97757;">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><path d="M20 6C12.268 6 6 12.268 6 20s6.268 14 14 14 14-6.268 14-14S27.732 6 20 6z" fill="white" opacity="0.3"/><path d="M14 20c0-3.314 2.686-6 6-6s6 2.686 6 6-2.686 6-6 6-6-2.686-6-6z" fill="white"/></svg>
+          </div>
+          <div class="credit-name">Claude</div>
+          <div class="credit-role">Anthropic</div>
+          <div class="credit-desc">"이 페이지 전체를 만들었습니다. 제가 제일 열심히 했어요." 😇</div>
+        </div>
+
+        <div class="credit-card card-item">
+          <div class="credit-avatar" style="background: #7C3AED;">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="10" height="10" rx="2" fill="white"/><rect x="22" y="8" width="10" height="10" rx="2" fill="white" opacity="0.6"/><rect x="8" y="22" width="10" height="10" rx="2" fill="white" opacity="0.6"/><rect x="22" y="22" width="10" height="10" rx="2" fill="white"/></svg>
+          </div>
+          <div class="credit-name">Canva</div>
+          <div class="credit-role">디자인 툴</div>
+          <div class="credit-desc">티저 영상 & 비주얼 제작에 활약. 팀의 든든한 디자인 파트너 🎨</div>
+        </div>
+
+        <div class="credit-card card-item">
+          <div class="credit-avatar" style="background: #10A37F;">
+            <svg width="28" height="28" viewBox="0 0 40 40" fill="none"><path d="M20 8l10 6v12l-10 6-10-6V14z" fill="white" opacity="0.3"/><path d="M20 14l6 3.5v7L20 28l-6-3.5v-7z" fill="white"/></svg>
+          </div>
+          <div class="credit-name">ChatGPT</div>
+          <div class="credit-role">OpenAI</div>
+          <div class="credit-desc">아이디어 발굴과 콘텐츠 초안 작성에 기여. 역시 AI계의 선배 🧠</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner reveal">
+      <div class="footer-title">AI디어 · AIdea</div>
+      <p class="footer-sub">아이디어를 AI로 현실로 만드는 팀</p>
+      <div class="footer-chip">
+        <span class="footer-dot"></span>
+        비바코드 2026 · 미션부스터
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lbClose">✕</button>
+    <img id="lbImg" src="" alt="" />
+  </div>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .card-group').forEach(el => observer.observe(el));
+
+    const jjamkkanObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('popped');
+          jjamkkanObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.jjamkkan').forEach(el => jjamkkanObserver.observe(el));
+
+    // LIGHTBOX
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+
+    document.querySelectorAll('.ref-img-row img, .ref-img-grid img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+
+</body>
+</html>
